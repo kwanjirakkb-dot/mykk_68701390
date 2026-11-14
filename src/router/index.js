@@ -1,25 +1,33 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import { createRouter, createWebHistory } from 'vue-router';
+import Login from '../views/login.vue';
+import UserLeave from '../views/UserLeave.vue';
+import AdminLeave from '../views/AdminLeave.vue';
 
 const routes = [
-  {
-    path: '/',
-    name: 'home',
-    component: HomeView
+  { path: '/', component: Login },
+  { 
+    path: '/leave', 
+    component: UserLeave,
+    beforeEnter: (to, from, next) => {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (user && user.role === 'user') next();
+      else next('/');
+    }
   },
-  {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+  { 
+    path: '/admin', 
+    component: AdminLeave,
+    beforeEnter: (to, from, next) => {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (user && user.role === 'admin') next();
+      else next('/');
+    }
   }
-]
+];
 
 const router = createRouter({
-  history: createWebHistory(process.env.BASE_URL),
+  history: createWebHistory(),
   routes
-})
+});
 
-export default router
+export default router;
