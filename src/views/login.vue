@@ -35,7 +35,7 @@ export default {
     async login() {
       this.error = "";
       try {
-        const res = await axios.post("http://localhost/leave_system/api/login.php", {
+        const res = await axios.post("http://localhost/mykk-68701390/php_api/login.php", {
           username: this.username,
           password: this.password,
         });
