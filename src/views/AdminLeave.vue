@@ -196,7 +196,7 @@ export default {
   data() {
     return {
       // ⚠️ ตั้งค่า URL หลักของโฟลเดอร์ API ให้ตรงกับใน XAMPP (ห้ามมี / ปิดท้าย)
-      apiUrl: "http://localhost/mykk-68701390/php_api",
+      apiUrl: "http://localhost/mykk_68701390/php_api",
       leaves: [],
       filterStatus: "",
       filterType: "",
