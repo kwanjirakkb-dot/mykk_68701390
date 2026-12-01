@@ -1,10 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Login from '../views/login.vue';
+import Register from '../views/Register.vue';
 import UserLeave from '../views/UserLeave.vue';
 import AdminLeave from '../views/AdminLeave.vue';
 
+
 const routes = [
   { path: '/', component: Login },
+  { path: '/register', component: Register },
   { 
     path: '/leave', 
     component: UserLeave,

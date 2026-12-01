@@ -38,8 +38,14 @@
             <li class="nav-item">
               <router-link class="nav-link" to="/">Login</router-link>
             </li>
+            <!-- ✅ เติมบรรทัดนี้เข้าไป -->
+            <li class="nav-item">
+              <router-link class="nav-link" to="/register">สมัครสมาชิก</router-link>
+            </li>
           </template>
         </ul>
+
+        
 
         <!-- แสดงชื่อผู้ใช้งานที่มุมขวาเมื่อล็อกอินแล้ว -->
         <div class="d-flex align-items-center text-white" v-if="isLoggedIn">
